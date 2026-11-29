@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Tech Fest Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+        }
+
+        header {
+            background-color: #263b80;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        form {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263b80;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            margin: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #263b80;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #152454;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #263b80;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            form {
+                padding: 18px;
+            }
+
+            main {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>TechFest 2026</h1>
+        <p>Register Now for the College Tech Fest!</p>
+    </header>
+
+    <main>
+        <form id="registrationForm">
+
+            <h2>Event Registration</h2>
+
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel" id="mobile" placeholder="Enter mobile number">
+
+            <label for="event">Select Event:</label>
+            <select id="event">
+                <option value="">Choose an event</option>
+                <option value="Coding Competition">Coding Competition</option>
+                <option value="Web Designing">Web Designing</option>
+                <option value="Quiz Competition">Quiz Competition</option>
+            </select>
+
+            <label>Year:</label>
+
+            <div class="radio-group">
+                <input type="radio" name="year" value="1st Year" id="first">
+                <label for="first">1st Year</label>
+
+                <input type="radio" name="year" value="2nd Year" id="second">
+                <label for="second">2nd Year</label>
+            </div>
+
+            <button type="submit">Register</button>
+
+            <p id="message"></p>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TechFest. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const eventName = document.getElementById("event").value;
+            const year = document.querySelector('input[name="year"]:checked');
+
+            const message = document.getElementById("message");
+
+            if (!name || !email || !mobile || !eventName || !year) {
+
+                message.textContent = "Please fill all the fields!";
+                message.style.color = "red";
+
+            } else {
+
+                message.textContent = "Registration successful for " + name;
+                message.style.color = "green";
+
+                form.reset();
+            }
+
+        });
+    </script>
+
+</body>
+</html>
